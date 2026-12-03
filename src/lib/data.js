@@ -192,7 +192,7 @@ export const PROCESS = [
 // street numbers or drawings). Rejected originals stay in /public/images but are no longer referenced.
 export const HERO_SLIDES = [
   { image: '/images/saint-paul/1-top.jpg', caption: 'AirStay Saint-Paul · Old Montréal', position: 'center 35%' },
-  { image: '/images/le-moyne-heritage/5.jpg', caption: 'Le Moyne Heritage · Old Montréal', position: 'center' },
+  { image: '/images/le-moyne-heritage/hero-living-room.jpg', caption: 'Le Moyne Heritage · Old Montréal', position: 'center' },
   { image: '/images/services/kitchen-island.jpg', caption: 'Le Moyne Modern · Old Montréal', position: 'center' },
   { image: '/images/services/landscaping-rooftop.jpg', caption: 'Rooftop terrace · Le Moyne Modern, Old Montréal', position: 'center 60%' },
 ]
