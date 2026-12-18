@@ -10,7 +10,7 @@ const terms = {
   title: 'Terms of Use',
   titleAccent: '& Booking Terms',
   intro: 'The terms that apply when you use our website, book a stay directly with AirStay Properties, or reserve one of our residences through a booking platform.',
-  meta: ['Version 1.0', 'Last updated: November 18, 2026', 'Booking terms effective: November 20, 2026'],
+  meta: ['Version 1.1', 'Last updated: December 18, 2026', 'Booking terms effective: November 20, 2026 (confirmation deadline in Section 4: December 18, 2026)'],
   languageNote: 'This document is available in French and in English. In case of any discrepancy, the French version prevails.',
 
   summary: {
@@ -113,13 +113,15 @@ const terms = {
         {
           list: [
             'making sure every guest follows these Terms, the rental agreement and the house rules;',
-            'completing our online check-in form before arrival, including a government-issued photo ID and identity verification through our payment processor (the link is sent with your booking confirmation);',
+            'completing our online check-in form before arrival, including a government-issued photo ID and identity verification through our identity-verification provider (the link is sent with your booking confirmation);',
             'making sure the name on the reservation matches the ID provided and the name of the cardholder on the payment card;',
             'reporting any damage or problem to us right away.',
           ],
         },
         'Where identity verification uses facial comparison (a selfie), we ask for your express consent, and you may instead choose a manual identity check by our team. Verification information is used only to verify your identity, prevent fraud and respond to disputes, chargebacks and claims, as explained in our [Privacy Policy](/privacy?lang=en).',
-        'For the security of our guests and buildings, access instructions are sent only after verification is complete. If verification is not completed at least **24 hours before arrival** despite our reminders, we may cancel the reservation; any refund is determined by the cancellation policy that applied at the time of booking.',
+        'For the security of our guests and buildings, access instructions are sent only after verification is complete.',
+        '**Confirmation deadline.** Your reservation is secured only once (i) identity verification is complete and (ii) the first scheduled payment is received. You must complete both steps within **24 hours of booking**. If you book less than 48 hours before arrival, they must be completed before access instructions are sent. We send at least one reminder before the deadline. If you chose a manual check by our team and sent your documents within the deadline, the time we take to process it does not count against you.',
+        'If these steps are not completed within the deadline, we may cancel the reservation and release the dates. We will tell you in writing. **Any amount already paid for the reservation is refunded in full to the original payment method.** No other fee is charged for this cancellation. For a Vrbo, Expedia or other-channel reservation, the cancellation is made through that channel and under its rules, and any refund is determined by that channel’s rules.',
 
         { h: 'Security hold', id: 'security-hold' },
         'We may place a pre-authorization hold on the Responsible Guest’s card for direct bookings and, as described in Section 4, for certain platform reservations for which AirStay processes the payment. The amount is shown in the listing and in your booking confirmation before you pay: **CAD $500** for standard units and up to **CAD $1,000** for four-bedroom lofts, the top-floor units at 155 Saint-Paul and the 380 Le Moyne penthouse.',
@@ -341,7 +343,7 @@ const terms = {
     },
   ],
 
-  closing: 'AirStay Properties Inc. · Terms of Use and Booking Terms · Version of November 18, 2026, booking terms effective November 20, 2026',
+  closing: 'AirStay Properties Inc. · Terms of Use and Booking Terms · Version of December 18, 2026, booking terms effective November 20, 2026',
 }
 
 export default terms
