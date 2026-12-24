@@ -10,7 +10,7 @@ const terms = {
   title: 'Conditions d’utilisation',
   titleAccent: 'et de réservation',
   intro: 'Les conditions qui s’appliquent lorsque vous utilisez notre site Web, réservez un séjour directement auprès d’AirStay Properties ou réservez l’une de nos résidences par l’intermédiaire d’une plateforme de réservation.',
-  meta: ['Version 1.0', 'Dernière mise à jour : 18 novembre 2026', 'Entrée en vigueur des conditions de réservation : 20 novembre 2026'],
+  meta: ['Version 1.1', 'Dernière mise à jour : 18 décembre 2026', 'Entrée en vigueur des conditions de réservation : 20 novembre 2026 (délai de confirmation de l’article 4 : 18 décembre 2026)'],
   languageNote: 'Le présent document est offert en français et en anglais. En cas de divergence, la version française prévaut.',
 
   summary: {
@@ -113,13 +113,15 @@ const terms = {
         {
           list: [
             'de veiller à ce que chaque voyageur respecte les présentes conditions, le contrat d’hébergement et les règles de la maison;',
-            'de remplir notre formulaire d’enregistrement en ligne avant l’arrivée, notamment en fournissant une pièce d’identité avec photo délivrée par une autorité gouvernementale et en se soumettant à une vérification d’identité effectuée par l’intermédiaire de notre fournisseur de services de paiement (le lien est transmis avec votre confirmation de réservation);',
+            'de remplir notre formulaire d’enregistrement en ligne avant l’arrivée, notamment en fournissant une pièce d’identité avec photo délivrée par une autorité gouvernementale et en se soumettant à une vérification d’identité effectuée par l’intermédiaire de notre fournisseur de services de vérification d’identité (le lien est transmis avec votre confirmation de réservation);',
             'de s’assurer que le nom figurant sur la réservation correspond à celui de la pièce d’identité fournie et à celui du titulaire de la carte de paiement;',
             'de nous signaler sans délai tout dommage ou problème.',
           ],
         },
         'Lorsque la vérification d’identité fait appel à la comparaison faciale (égoportrait), nous vous demandons votre consentement exprès, et vous pouvez plutôt choisir une vérification manuelle de votre identité par notre équipe. Les renseignements de vérification ne servent qu’à vérifier votre identité, à prévenir la fraude et à répondre aux contestations, rétrofacturations et réclamations, comme l’explique notre [Politique de confidentialité](/privacy?lang=fr).',
-        'Pour la sécurité de nos voyageurs et de nos immeubles, les instructions d’accès ne sont transmises qu’une fois la vérification terminée. Si la vérification n’est pas effectuée au moins **24 heures avant l’arrivée** malgré nos rappels, nous pouvons annuler la réservation; tout remboursement est déterminé selon la politique d’annulation applicable au moment de la réservation.',
+        'Pour la sécurité de nos voyageurs et de nos immeubles, les instructions d’accès ne sont transmises qu’une fois la vérification terminée.',
+        '**Délai de confirmation.** La réservation n’est garantie qu’une fois (i) la vérification d’identité complétée et (ii) le premier paiement prévu reçu. Vous devez compléter ces deux étapes dans les **24 heures suivant la réservation**. Si la réservation est faite moins de 48 heures avant l’arrivée, elles doivent être complétées avant l’envoi des instructions d’accès. Nous vous envoyons au moins un rappel avant l’échéance. Si vous avez choisi la vérification manuelle par notre équipe et transmis vos documents dans ce délai, le temps que nous prenons pour la traiter n’est pas compté contre vous.',
+        'Si ces étapes ne sont pas complétées dans le délai, nous pouvons annuler la réservation et libérer les dates. Nous vous en avisons par écrit. **Tout montant déjà payé pour cette réservation vous est remboursé en entier, au moyen du mode de paiement initial.** Aucuns autres frais ne sont exigés pour cette annulation. Pour une réservation Vrbo, Expedia ou d’un autre canal, l’annulation est faite par l’intermédiaire de ce canal et selon ses règles; le remboursement est alors établi selon les règles de ce canal.',
 
         { h: 'Préautorisation de garantie', id: 'security-hold' },
         'Nous pouvons effectuer une préautorisation (blocage temporaire de fonds) sur la carte du voyageur responsable pour les réservations directes et, comme le prévoit l’article 4, pour certaines réservations effectuées par l’intermédiaire de plateformes dont AirStay traite le paiement. Son montant est indiqué dans l’annonce et dans votre confirmation de réservation avant le paiement : **500 $ CA** pour les unités standard et jusqu’à **1 000 $ CA** pour les lofts de quatre chambres, les unités du dernier étage du 155, rue Saint-Paul et le penthouse du 380, rue Le Moyne.',
@@ -341,7 +343,7 @@ const terms = {
     },
   ],
 
-  closing: 'AirStay Properties Inc. · Conditions d’utilisation et de réservation · Version du 18 novembre 2026; conditions de réservation en vigueur le 20 novembre 2026',
+  closing: 'AirStay Properties Inc. · Conditions d’utilisation et de réservation · Version du 18 décembre 2026; conditions de réservation en vigueur le 20 novembre 2026',
 }
 
 export default terms
