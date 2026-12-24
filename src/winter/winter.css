@@ -1,0 +1,36 @@
+/* Winter mode. Everything here only applies while <html> has the "winter" class. */
+html.winter {
+  --void: #061a3a; --ivory: #eaf0f8; --gold: #d9b04f; --gold-light: #ecd08a; --forest: #1a4279; --forest-light: #2d62a8; --smoke: #0b2347; --mist: #8d99ab; --parchment: #f6f9fd;
+  --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 30' preserveAspectRatio='none'%3E%3Cpath fill='%23f6f9fd' d='M0 0H1600V9C1570 8 1548 13 1500 13S1420 7 1376 8 1290 19 1228 20 1130 11 1078 10 1002 14 950 15 868 26 800 25 706 12 648 11 560 16 508 16 430 8 380 9 290 22 226 21 120 10 76 9 24 10 0 9Z'/%3E%3C/svg%3E");
+}
+/* page colours are written on the elements, so match them there */
+html.winter [style*="background: rgb(13, 12, 10)"], html.winter [style*="background-color: rgb(13, 12, 10)"] { background: #061a3a !important; }
+html.winter [style*="background: rgb(250, 247, 242)"] { background: #f6f9fd !important; }
+html.winter [style*="background: rgb(242, 237, 228)"] { background: #e6edf6 !important; }
+html.winter [style*="background: rgb(44, 62, 53)"] { background: #1a4279 !important; }
+html.winter h1[style*="color: rgb(13, 12, 10)"], html.winter h2[style*="color: rgb(13, 12, 10)"], html.winter h3[style*="color: rgb(13, 12, 10)"] { color: #0a2147 !important; }
+html.winter em[style*="color: rgb(44, 62, 53)"], html.winter p[style*="color: rgb(44, 62, 53)"] { color: #1a4279 !important; }
+html.winter nav[style*="rgba(10, 9, 8"] { background: rgba(4, 18, 42, 0.95) !important; }
+html.winter .hero-book { background: rgba(4, 18, 42, 0.62); position: relative; }
+html.winter .modal-bg { background: rgba(4, 18, 42, 0.86); }
+html.winter .prop-card-overlay { background: linear-gradient(to top, rgba(4, 18, 42, 0.92) 0%, rgba(4, 18, 42, 0.2) 50%, transparent 100%); }
+html.winter .svc-card-shade { background: linear-gradient(to bottom, rgba(4, 18, 42, 0.05) 0%, rgba(4, 18, 42, 0.55) 45%, rgba(4, 18, 42, 0.93) 100%); }
+html.winter .svc-card:hover .svc-card-shade { background: linear-gradient(to bottom, rgba(4, 18, 42, 0.15) 0%, rgba(4, 18, 42, 0.65) 40%, rgba(4, 18, 42, 0.95) 100%); }
+
+/* snow resting on the reservation bar, the dark sections and the footer */
+html.winter .hero-book::before { content: ''; position: absolute; left: -3px; right: -3px; top: -9px; height: 15px; background: var(--drift) 0 0 / 900px 100% repeat-x; border-radius: 9px 9px 0 0; pointer-events: none; }
+html.winter footer, html.winter section[style*="background: rgb(13, 12, 10)"] { position: relative; }
+html.winter footer::before, html.winter section + section[style*="background: rgb(13, 12, 10)"]::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 26px; background: var(--drift) 0 0 / 1600px 100% repeat-x; pointer-events: none; z-index: 2; }
+
+.snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
+@media (max-width: 700px) { html.winter footer::before, html.winter section + section[style*="background: rgb(13, 12, 10)"]::before { background-size: 1000px 100%; height: 20px; } }
+.snow-toggle { position: fixed; right: 18px; bottom: 18px; z-index: 46; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(4, 18, 42, 0.8); color: #eaf0f8; border: 1px solid rgba(217, 176, 79, 0.45); border-radius: 50%; cursor: pointer; opacity: 0.8; transition: opacity 0.2s; }
+@media (min-width: 901px) { .snow-toggle { right: 8px; bottom: 14px; width: 32px; height: 32px; } .snow-toggle svg { width: 16px; height: 16px; } }
+.snow-toggle.is-off { color: #8d99ab; }
+.snow-toggle:hover, .snow-toggle:focus-visible { opacity: 1; }
+.winter-greeting { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(19px, 1.7vw, 25px); color: #ecd08a; margin-bottom: 18px; }
+
+.hero-shade { position: absolute; inset: 0; transition: opacity 1.4s; }
+html.winter .hero-shade { background: linear-gradient(to right, rgba(4, 18, 42, 0.9) 0%, rgba(4, 18, 42, 0.6) 48%, rgba(4, 18, 42, 0.25) 100%), linear-gradient(to top, rgba(4, 18, 42, 0.95) 0%, transparent 50%); }
+html.winter .hero-shade-scene { background: linear-gradient(to right, rgba(4, 18, 42, 0.88) 0%, rgba(4, 18, 42, 0.66) 36%, rgba(4, 18, 42, 0) 66%); }
+@media (max-width: 900px) { html.winter .hero-shade-scene { background: linear-gradient(to bottom, rgba(4, 18, 42, 0.12) 0%, rgba(4, 18, 42, 0.5) 40%, rgba(4, 18, 42, 0.76) 60%, rgba(4, 18, 42, 0.8) 100%); } }

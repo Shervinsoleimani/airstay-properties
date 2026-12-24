@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Reveal, FadeIn } from '../components/Reveal'
+import StreetScene from '../winter/StreetScene'
+import { useWinter, isHolidays } from '../winter/season'
 import { PROPERTIES, STATS, SERVICES, SECTORS, PROCESS, HERO_SLIDES, GALLERY, BOOKING_URL, bookingSearchUrl, sm } from '../lib/data'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -30,8 +32,13 @@ function Counter({ value }) {
   return <span ref={ref}>{n.toLocaleString('en-US')}{m[2]}</span>
 }
 
+// In winter the hero opens on the snowy street, then shows the usual photos
+const WINTER_SLIDES = [{ scene: true, caption: 'Winter in Old Montréal' }, ...HERO_SLIDES]
+
 // ── HERO: cinematic slideshow + reservation bar ─────────
 function Hero({ onOwner }) {
+  const winter = useWinter()
+  const slides = winter ? WINTER_SLIDES : HERO_SLIDES
   const { scrollY } = useScroll()
   const y = useTransform(scrollY, [0, 800], [0, 160])
   const [i, setI] = useState(0)
@@ -40,17 +47,18 @@ function Hero({ onOwner }) {
   const today = new Date().toISOString().split('T')[0]
 
   useEffect(() => {
-    const t = setInterval(() => setI(x => (x + 1) % HERO_SLIDES.length), 6500)
-    return () => clearInterval(t)
-  }, [])
-  useEffect(() => { const img = new Image(); img.src = HERO_SLIDES[(i + 1) % HERO_SLIDES.length].image }, [i])
+    // the street gets longer on screen so the windows have time to come on
+    const t = setTimeout(() => setI(x => (x + 1) % slides.length), slides[i].scene ? 11000 : 6500)
+    return () => clearTimeout(t)
+  }, [i, slides])
+  useEffect(() => { const next = slides[(i + 1) % slides.length]; if (next.image) { const img = new Image(); img.src = next.image } }, [i, slides])
 
   const search = (e) => {
     e.preventDefault()
     const ok = dates.in && dates.out && dates.out > dates.in
     window.location.href = ok ? bookingSearchUrl({ checkIn: dates.in, checkOut: dates.out, guests }) : `${BOOKING_URL}/all-listings`
   }
-  const slide = HERO_SLIDES[i]
+  const slide = slides[i]
   const field = { background: 'transparent', border: 'none', outline: 'none', color: '#F2EDE4', fontFamily: 'DM Sans', fontSize: 14, fontWeight: 300, width: '100%', colorScheme: 'dark', padding: '4px 0' }
 
   return (
@@ -58,18 +66,26 @@ function Hero({ onOwner }) {
       <motion.div style={{ position: 'absolute', inset: '-8% 0 0 0', y }}>
         <AnimatePresence>
           <motion.div key={i}
-            initial={{ opacity: 0, scale: 1.14 }} animate={{ opacity: 1, scale: 1.02 }} exit={{ opacity: 0 }}
+            initial={{ opacity: 0, scale: slide.scene ? 1 : 1.14 }} animate={{ opacity: 1, scale: slide.scene ? 1 : 1.02 }} exit={{ opacity: 0 }}
             transition={{ opacity: { duration: 1.8, ease: 'easeInOut' }, scale: { duration: 9, ease: 'linear' } }}
-            style={{ position: 'absolute', inset: 0, backgroundImage: `url(${slide.image})`, backgroundSize: 'cover', backgroundPosition: slide.position }} />
+            style={{ position: 'absolute', inset: 0, ...(slide.scene ? {} : { backgroundImage: `url(${slide.image})`, backgroundSize: 'cover', backgroundPosition: slide.position }) }}>
+            {slide.scene && <StreetScene />}
+          </motion.div>
         </AnimatePresence>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(13,12,10,0.9) 0%, rgba(13,12,10,0.62) 48%, rgba(13,12,10,0.3) 100%), linear-gradient(to top, rgba(13,12,10,0.96) 0%, transparent 50%)' }} />
+        <div className={slide.scene ? 'hero-shade hero-shade-scene' : 'hero-shade'} style={winter ? undefined : { background: 'linear-gradient(to right, rgba(13,12,10,0.9) 0%, rgba(13,12,10,0.62) 48%, rgba(13,12,10,0.3) 100%), linear-gradient(to top, rgba(13,12,10,0.96) 0%, transparent 50%)' }} />
       </motion.div>
 
-      <div className="r-pad" style={{ position: 'relative', zIndex: 10, width: '100%', padding: '170px 48px 64px', maxWidth: 1600, margin: '0 auto' }}>
+      <div className="r-pad" style={{ position: 'relative', zIndex: 10, width: '100%', padding: winter && isHolidays() ? '124px 48px 64px' : '170px 48px 64px', maxWidth: 1600, margin: '0 auto' }}>
         <motion.div className="eyebrow" style={{ color: '#C9A96E', marginBottom: 30 }}
           initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
           Boutique Stays · Property &amp; Building Care
         </motion.div>
+
+        {winter && isHolidays() && (
+          <motion.p className="winter-greeting" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.5 }}>
+            <span lang="fr">Joyeuses fêtes</span> · Happy Holidays
+          </motion.p>
+        )}
 
         {['Old Montréal,', 'from the', 'inside.'].map((line, k) => (
           <div key={line} style={{ overflow: 'hidden', marginBottom: k === 2 ? 30 : 6 }}>
@@ -120,7 +136,7 @@ function Hero({ onOwner }) {
                 style={{ ...mono, fontSize: 10, color: 'rgba(242,237,228,0.6)' }}>{slide.caption}</motion.span>
             </AnimatePresence>
             <div style={{ display: 'flex', gap: 6 }}>
-              {HERO_SLIDES.map((_, k) => (
+              {slides.map((_, k) => (
                 <button key={k} aria-label={`Show image ${k + 1}`} onClick={() => setI(k)}
                   style={{ width: k === i ? 34 : 14, height: 2, border: 'none', padding: 0, background: k === i ? '#C9A96E' : 'rgba(242,237,228,0.3)', cursor: 'pointer', transition: 'all 0.5s' }} />
               ))}
