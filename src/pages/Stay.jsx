@@ -12,7 +12,7 @@ export default function Stay({ onBook }) {
 
   return (
     <div className="page-in" style={{ paddingTop: 120, minHeight: '100vh', background: '#FAF7F2' }}>
-      <div style={{ maxWidth: 1600, margin: '0 auto', padding: '0 48px 120px' }}>
+      <div className="r-pad" style={{ maxWidth: 1600, margin: '0 auto', padding: '0 48px 120px' }}>
 
         {/* Header */}
         <div style={{ paddingTop: 48, paddingBottom: 72 }}>
@@ -32,7 +32,7 @@ export default function Stay({ onBook }) {
         {/* Filters */}
         <Reveal>
           <div style={{ display: 'flex', gap: 20, marginBottom: 48, flexWrap: 'wrap', alignItems: 'center' }}>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {['All', 'Old Montréal', 'Downtown'].map(c => (
                 <button key={c} onClick={() => setCity(c)}
                   style={{ fontFamily: 'DM Mono', fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', padding: '8px 18px', border: `1px solid ${city === c ? '#2C3E35' : 'rgba(13,12,10,0.15)'}`, background: city === c ? '#2C3E35' : 'transparent', color: city === c ? '#F2EDE4' : '#9B9590', cursor: 'pointer', transition: 'all 0.2s' }}>
@@ -49,7 +49,7 @@ export default function Stay({ onBook }) {
         <p style={{ fontFamily: 'DM Mono', fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9B9590', marginBottom: 32 }}>{filtered.length} properties found</p>
 
         {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2 }}>
+        <div className="r-two" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2 }}>
           {filtered.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.07}>
               <div className="prop-card" onClick={onBook} style={{ background: '#0D0C0A' }}>

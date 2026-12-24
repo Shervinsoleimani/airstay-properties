@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useEffect, useLayoutEffect, lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { Toaster } from 'react-hot-toast'
@@ -9,6 +9,10 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import BookingModal from './components/BookingModal'
 import OwnerModal from './components/OwnerModal'
+
+import Snow from './winter/Snow'
+import { isWinter, WinterContext } from './winter/season'
+import './winter/winter.css'
 
 import Home from './pages/Home'
 import Stay from './pages/Stay'
@@ -26,6 +30,11 @@ export default function App() {
   const [bookOpen, setBookOpen] = useState(false)
   const [ownerOpen, setOwnerOpen] = useState(false)
   const location = useLocation()
+  const [winter] = useState(isWinter)
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('winter', winter)
+    if (winter) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#061a3a')
+  }, [winter])
   useEffect(() => { if (!location.hash) window.scrollTo(0, 0) }, [location.pathname])
 
   if (loading) {
@@ -37,8 +46,9 @@ export default function App() {
   }
 
   return (
-    <>
+    <WinterContext.Provider value={winter}>
       <Cursor />
+      {winter && <Snow />}
       <Toaster position="bottom-right" toastOptions={{
         style: { fontFamily: 'DM Sans', fontSize: 13, borderRadius: 0, background: '#0D0C0A', color: '#F2EDE4', border: '1px solid rgba(201,169,110,0.2)' }
       }} />
@@ -64,6 +74,6 @@ export default function App() {
 
       <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
       <OwnerModal isOpen={ownerOpen} onClose={() => setOwnerOpen(false)} />
-    </>
+    </WinterContext.Provider>
   )
 }
